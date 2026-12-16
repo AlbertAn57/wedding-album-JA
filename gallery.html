@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f1">
+  <meta name="description" content="LingとLiangのウェディングギャラリー。">
+  <title>ウェディングギャラリー | Ling + Liang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/photos.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="LingとLiangのウェディングホーム">L<span>+</span>L</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="メニューを開く"><span></span><span></span></button>
+    <nav class="primary-nav" id="primary-nav" aria-label="メインナビゲーション">
+      <a href="index.html">ホーム</a><a class="is-current" href="gallery.html">ギャラリー</a><a href="story.html">私たちのストーリー</a><a href="contact.html">お問い合わせ</a>
+    </nav>
+  </header>
+
+  <main class="inner-page">
+    <section class="page-heading">
+      <p class="eyebrow eyebrow-dark">A COLLECTION OF MOMENTS</p>
+      <h1>ウェディングギャラリー</h1>
+      <p>Ling + Liang <span class="meta-dot">·</span> Industry Beans <span class="meta-dot">·</span> 03.10.2026</p>
+    </section>
+    <section class="gallery-section" aria-label="ウェディングフォト">
+      <p class="gallery-note" id="gallery-note" aria-live="polite"></p>
+      <section class="photo-timeline" id="photo-timeline" aria-label="写真タイムライン">
+        <div class="timeline-header">
+          <div>
+            <p class="eyebrow eyebrow-dark">PHOTO TIMELINE</p>
+            <p class="timeline-description">ファイル名順に並び、撮影時刻（時:分）を表示</p>
+          </div>
+          <p class="timeline-current" id="timeline-current" aria-live="polite"></p>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-selected-preview">
+            <img id="timeline-preview" alt="" loading="lazy">
+            <span id="timeline-preview-name"></span>
+          </div>
+          <div class="timeline-navigation">
+            <label for="timeline-slider">タイムラインを操作して写真を選択</label>
+            <input id="timeline-slider" type="range" min="0" max="0" value="0" step="1" disabled>
+            <div class="timeline-ends" aria-hidden="true">
+              <span id="timeline-first-label">001</span>
+              <span id="timeline-last-label">001</span>
+            </div>
+            <div class="timeline-markers" id="timeline-markers" aria-label="時間軸快速索引"></div>
+            <button class="timeline-jump" id="timeline-jump" type="button" disabled>この写真へ移動 ↓</button>
+          </div>
+        </div>
+      </section>
+      <div class="masonry-grid" id="gallery-grid" aria-live="polite"></div>
+      <p class="empty-gallery" id="empty-gallery" hidden>このカテゴリーには写真がありません。</p>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="フォトビューア">
+    <button class="lightbox-close" type="button" aria-label="写真を閉じる">×</button>
+    <button class="lightbox-play-toggle" type="button" aria-label="スライドショーを開始" aria-pressed="false">
+      <span class="lightbox-play-icon" aria-hidden="true">▶</span>
+      <span class="lightbox-play-label">スライドショー</span>
+    </button>
+    <button class="lightbox-arrow lightbox-prev" type="button" aria-label="前の写真">←</button>
+    <div class="lightbox-content">
+      <img class="lightbox-image" alt="">
+      <div class="photo-placeholder lightbox-placeholder" aria-hidden="true"><span></span><i></i></div>
+      <p class="lightbox-caption"></p>
+    </div>
+    <button class="lightbox-arrow lightbox-next" type="button" aria-label="次の写真">→</button>
+  </dialog>
+
+  <footer class="site-footer">
+    <a class="footer-mark" href="index.html">L <span>♥</span> L</a>
+    <p>LING + LIANG <span>·</span> 03 OCTOBER 2026</p>
+    <a class="footer-credit" href="https://www.yourstorywedding.com.au" target="_blank" rel="noreferrer">PHOTOGRAPHY BY YOUR STORY IMAGES</a>
+    <p class="copyright">愛と思い出を込めて</p>
+  </footer>
+  <button class="back-to-top" type="button" aria-label="ページ上部へ戻る">↑</button>
+</body>
+</html>
