@@ -4,14 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6f1">
+  <meta name="guestbook-endpoint" content="">
   <meta name="description" content="Ling + Liangのウェディング写真アルバム。中文、English、日本語対応。">
   <title>お問い合わせ | Ling + Liang</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+JP:wght@400;500&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/photos.js" defer></script>
-  <script src="assets/js/script.js" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261220">
+  <script src="assets/js/photos.js?v=20261220" defer></script>
+  <script src="assets/js/script.js?v=20261220" defer></script>
+  <script src="assets/js/guestbook.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -41,6 +43,34 @@
         <a class="photo-link-button" data-photo-link="web" href="https://photos.app.goo.gl/t1nZrVGr796gFe2r5" target="_blank" rel="noreferrer"><span data-i18n="webAlbum">Ling + Liang | Industry Beans - Your Story Images (Web Size)</span><span aria-hidden="true">↗</span></a>
       </div>
       <a class="text-link contact-gallery" href="gallery.html"><span data-i18n="backToGallery">ウェディングギャラリーへ戻る</span> <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="guestbook" id="guestbook" aria-labelledby="guestbook-title">
+      <header class="guestbook-heading">
+        <p class="eyebrow eyebrow-dark">WITH LOVE &amp; WISHES</p>
+        <h2 id="guestbook-title" data-i18n="guestbookTitle">ウェディングメッセージ</h2>
+      </header>
+      <form class="guestbook-form" id="guestbook-form" novalidate>
+        <div class="guestbook-field">
+          <label for="guestbook-name" data-i18n="guestbookName">お名前・ニックネーム</label>
+          <input id="guestbook-name" name="display_name" type="text" maxlength="30" autocomplete="name" required>
+          <span class="guestbook-count"><span data-i18n="guestbookNameCount">名前の文字数</span> <span id="guestbook-name-count">0 / 30</span></span>
+        </div>
+        <div class="guestbook-field">
+          <label for="guestbook-message" data-i18n="guestbookMessage">お祝いのメッセージ</label>
+          <textarea id="guestbook-message" name="message" maxlength="500" rows="5" required></textarea>
+          <span class="guestbook-count"><span data-i18n="guestbookMessageCount">メッセージの文字数</span> <span id="guestbook-message-count">0 / 500</span></span>
+        </div>
+        <div class="guestbook-field">
+          <label for="guestbook-email" data-i18n="guestbookEmailOptional">電子郵件（選填）</label>
+          <input id="guestbook-email" name="email" type="email" maxlength="254" autocomplete="email">
+        </div>
+        <div class="guestbook-honeypot" aria-hidden="true">
+          <label for="guestbook-website">Website</label>
+          <input id="guestbook-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="guestbook-submit" type="submit" data-i18n="guestbookSubmit">メッセージを送信</button>
+        <p class="guestbook-status" id="guestbook-status" role="status" aria-live="polite"></p>
+      </form>
     </section>
     <figure class="contact-photo photo-frame">
       <img data-photo-index="7" alt="" loading="lazy">

@@ -216,6 +216,17 @@ img { display: block; max-width: 100%; }
 .lightbox-placeholder { position: relative; width: min(80%, 700px); height: min(70vh, 650px); background: linear-gradient(145deg, #847b6b, #b8aa91); }
 .lightbox-placeholder::before { border-color: rgb(255 255 255 / 30%); }
 .lightbox-caption { margin: 13px 0 0; color: #ddd5c5; font-size: 10px; letter-spacing: .14em; }
+.lightbox-photo-info { position: absolute; z-index: 4; top: 60px; right: 18px; width: 230px; display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 12px; padding: 11px; border: 1px solid #C9BEA8; border-radius: 14px 7px 14px 8px; background: rgba(247, 243, 234, 0.88); color: #51483F; box-shadow: 0 8px 22px rgb(81 72 63 / 7%); backdrop-filter: blur(8px); }
+.lightbox-photo-info.is-hidden { display: none; }
+.lightbox-roman-clock { width: 76px; height: 76px; }
+.lightbox-roman-numbers text { fill: #51483F; font-family: "Cormorant Garamond", Georgia, serif; font-size: 7.6px; font-weight: 500; }
+#lightbox-clock-hour, #lightbox-clock-minute { transform-origin: 38px 38px; }
+.lightbox-photo-details { min-width: 0; }
+.lightbox-photo-details p { display: grid; gap: 2px; margin: 0 0 7px; font-size: calc(10px * var(--font-scale)); line-height: 1.35; }
+.lightbox-photo-details p:last-child { margin-bottom: 0; }
+.lightbox-photo-details span { color: #879A87; }
+.lightbox-photo-details strong { overflow-wrap: anywhere; white-space: pre-line; font-family: var(--serif); font-size: calc(12px * var(--font-scale)); font-weight: 500; }
+.lightbox-info-toggle { position: absolute; z-index: 5; top: 17px; right: 62px; min-height: 36px; max-width: 190px; padding: 0 11px; border: 1px solid rgb(255 255 255 / 38%); background: rgb(25 24 22 / 38%); color: white; cursor: pointer; font-family: var(--serif); font-size: calc(10px * var(--font-scale)); white-space: nowrap; }
 
 .story-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(42px, 8vw, 120px); max-width: 1060px; margin: 20px auto 0; padding: 0 24px; }
 .story-photo { position: relative; height: clamp(380px, 52vw, 630px); margin: 0; overflow: hidden; background: #d6cebf; }
@@ -242,6 +253,50 @@ img { display: block; max-width: 100%; }
 .contact-gallery { display: flex; width: fit-content; margin: 16px auto 0; }
 .contact-photo { position: relative; width: min(780px, 82vw); height: clamp(230px, 37vw, 430px); margin: 0 auto; overflow: hidden; background: #d5ccbd; }
 
+.guestbook { width: min(1060px, calc(100% - 44px)); margin: 78px auto 110px; }
+.guestbook-heading { margin-bottom: 28px; text-align: center; }
+.guestbook-heading h2 { margin: 0; font-family: var(--serif); font-size: calc(28px * var(--font-scale)); font-weight: 500; }
+.guestbook-form { max-width: 720px; margin: 0 auto 38px; padding: 28px; border: 1px solid var(--line); background: rgb(255 253 245 / 72%); }
+.guestbook-field { display: grid; gap: 8px; margin-bottom: 18px; text-align: left; }
+.guestbook-field label { color: var(--ink); font-size: calc(15px * var(--font-scale)); }
+.guestbook-field input,
+.guestbook-field textarea,
+.guestbook-admin input { width: 100%; border: 1px solid var(--gold-light); border-radius: 0; background: rgb(255 255 255 / 55%); color: var(--ink); font: inherit; outline: none; }
+.guestbook-field input { height: 46px; padding: 0 12px; }
+.guestbook-field textarea { min-height: 150px; resize: vertical; padding: 12px; line-height: 1.7; }
+.guestbook-field input:focus,
+.guestbook-field textarea:focus,
+.guestbook-admin input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgb(135 154 135 / 10%); }
+.guestbook-count { display: flex; justify-content: space-between; color: var(--muted); font-size: calc(12px * var(--font-scale)); }
+.guestbook-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.guestbook-submit,
+.guestbook-load-more,
+.guestbook-admin button { min-height: 44px; padding: 10px 18px; border: 1px solid var(--gold); background: transparent; color: var(--ink); cursor: pointer; font-family: var(--serif); font-size: calc(15px * var(--font-scale)); }
+.guestbook-submit { width: 100%; }
+.guestbook-submit:hover,
+.guestbook-load-more:hover,
+.guestbook-admin button:hover { background: var(--gold); color: white; }
+.guestbook-submit:disabled { cursor: wait; opacity: .55; }
+.guestbook-status { min-height: 24px; margin: 12px 0 0; color: var(--gold); text-align: center; font-size: calc(14px * var(--font-scale)); }
+.guestbook-status.is-error { color: #8a4d43; }
+.guestbook-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.guestbook-card { min-width: 0; padding: 24px; border: 1px solid var(--line); border-radius: 22% 4% 18% 5% / 5% 16% 6% 12%; background: rgb(255 253 245 / 82%); box-shadow: 0 12px 30px rgb(81 72 63 / 6%); }
+.guestbook-card-name { margin: 0 0 10px; color: var(--gold); font-size: calc(15px * var(--font-scale)); font-weight: 500; overflow-wrap: anywhere; }
+.guestbook-card-message { margin: 0 0 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: calc(17px * var(--font-scale)); line-height: 1.75; }
+.guestbook-card-time { color: var(--muted); font-size: calc(12px * var(--font-scale)); }
+.guestbook-load-more { display: block; margin: 26px auto 0; }
+.guestbook-load-more[hidden] { display: none; }
+.guestbook-admin { max-width: 720px; margin: 34px auto 0; border-top: 1px solid var(--line); padding-top: 16px; text-align: left; }
+.guestbook-admin summary { cursor: pointer; color: var(--muted); }
+.guestbook-admin-login { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.guestbook-admin-login label { grid-row: 1; font-size: calc(13px * var(--font-scale)); }
+.guestbook-admin-login input { height: 44px; padding: 0 10px; }
+.guestbook-admin-login button { grid-column: 1 / -1; }
+.guestbook-admin-actions { display: grid; gap: 10px; margin-top: 16px; }
+.guestbook-admin-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--line); }
+.guestbook-admin-row p { margin: 0; overflow-wrap: anywhere; }
+.guestbook-admin-row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
 .site-footer { display: flex; flex-direction: column; align-items: center; padding: 53px 20px 34px; border-top: 1px solid var(--line); background: #f3f0e9; text-align: center; }
 .footer-mark { font-family: var(--serif); font-size: 21px; letter-spacing: .12em; }
 .footer-mark span { padding: 0 6px; color: var(--gold); font-size: 11px; }
@@ -259,6 +314,8 @@ img { display: block; max-width: 100%; }
 
 @media (min-width: 761px) and (max-width: 1024px) {
   body { font-size: calc(16px * var(--font-scale)); }
+  .lightbox-photo-info { width: 210px; grid-template-columns: 64px 1fr; }
+  .lightbox-roman-clock { width: 64px; height: 64px; }
   .timeline-content { grid-template-columns: 138px 64px minmax(0, 1fr); }
   .timeline-clock,
   .roman-clock { width: 64px; height: 64px; }
@@ -349,6 +406,11 @@ img { display: block; max-width: 100%; }
   .timeline-navigation label { font-size: 9px; }
   .timeline-markers { justify-content: flex-start; }
   .lightbox { width: 100vw; height: 100dvh; padding: 55px 28px 25px; border: 0; }
+  .lightbox-photo-info { top: 58px; right: 8px; width: min(190px, calc(100vw - 92px)); grid-template-columns: 52px 1fr; gap: 8px; padding: 8px; }
+  .lightbox-roman-clock { width: 52px; height: 52px; }
+  .lightbox-photo-details p { margin-bottom: 4px; font-size: 9px; }
+  .lightbox-photo-details strong { font-size: 10px; }
+  .lightbox-info-toggle { top: 16px; right: 54px; max-width: calc(100vw - 150px); min-height: 34px; overflow: hidden; text-overflow: ellipsis; }
   .lightbox-placeholder { width: 100%; height: 67vh; }
   .lightbox-prev { left: 0; }
   .lightbox-next { right: 0; }
@@ -359,6 +421,14 @@ img { display: block; max-width: 100%; }
   .contact-page { padding-bottom: 65px; }
   .contact-card { padding: 27px 22px 42px; }
   .contact-photo { width: calc(100% - 36px); height: 56vw; }
+  .guestbook { width: calc(100% - 36px); margin: 55px auto 72px; }
+  .guestbook-form { padding: 20px 16px; }
+  .guestbook-list { grid-template-columns: 1fr; gap: 14px; }
+  .guestbook-card { padding: 20px 16px; }
+  .guestbook-admin-login { grid-template-columns: 1fr; }
+  .guestbook-admin-login label { grid-row: auto; }
+  .guestbook-admin-login button { grid-column: auto; }
+  .guestbook-admin-row { grid-template-columns: 1fr; }
   .site-footer { padding-top: 42px; }
 }
 
