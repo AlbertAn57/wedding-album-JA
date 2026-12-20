@@ -1,4 +1,7 @@
-const RECIPIENT_EMAIL = "river.shibajam@gmail.com";
+const RECIPIENT_EMAILS = [
+  "river.shibajam@gmail.com",
+  "amelia123momo123@gmail.com"
+];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -31,7 +34,9 @@ function doPost(e) {
       "Submitted: " + submittedAt.toISOString() + "\n\n" +
       "Message:\n" + message;
 
-    MailApp.sendEmail(RECIPIENT_EMAIL, subject, body);
+    RECIPIENT_EMAILS.forEach((recipient) => {
+      MailApp.sendEmail(recipient, subject, body);
+    });
     return jsonResult(true, "Sent.");
   } catch (error) {
     return jsonResult(false, error && error.message ? error.message : "Submission failed.");
