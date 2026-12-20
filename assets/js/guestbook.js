@@ -4,12 +4,8 @@
   const guestbook = document.querySelector("#guestbook");
   if (!guestbook) return;
 
-  const getMeta = (name) => {
-    const element = document.querySelector(`meta[name="${name}"]`);
-    return element ? element.content.trim() : "";
-  };
-
-  const endpoint = getMeta("guestbook-endpoint").replace(/\/$/, "");
+  const endpoint =
+    "https://script.google.com/macros/s/AKfycbybaKKjBYSk3lCLCsARu9jlr5BYR-7Q83wvvMU-6NA5k7jl-j7nFuDKa3uy0-RXoB-V/exec";
   const form = document.querySelector("#guestbook-form");
   const nameInput = document.querySelector("#guestbook-name");
   const emailInput = document.querySelector("#guestbook-email");
