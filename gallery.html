@@ -8,7 +8,7 @@
   <title>ウェディングギャラリー | Ling + Liang</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+JP:wght@400;500&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/photos.js" defer></script>
   <script src="assets/js/script.js" defer></script>
@@ -17,15 +17,18 @@
   <header class="site-header">
     <a class="wordmark" href="index.html" aria-label="LingとLiangのウェディングホーム">L<span>+</span>L</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="メニューを開く"><span></span><span></span></button>
-    <nav class="primary-nav" id="primary-nav" aria-label="メインナビゲーション">
-      <a href="index.html">ホーム</a><a class="is-current" href="gallery.html">ギャラリー</a><a href="story.html">私たちのストーリー</a><a href="contact.html">お問い合わせ</a>
+    <nav class="primary-nav" id="primary-nav" aria-label="メインナビゲーション" data-i18n-aria="mainNavigation">
+      <a href="index.html" data-i18n="navHome">ホーム</a><a class="is-current" href="gallery.html" data-i18n="navGallery">ギャラリー</a><a href="story.html" data-i18n="navStory">私たちのストーリー</a><a href="contact.html" data-i18n="navContact">お問い合わせ</a>
+      <div class="language-switcher" aria-label="Language" data-i18n-aria="language">
+        <button type="button" data-language="auto" data-i18n="autoDetect">自動偵測</button><button type="button" data-language="zh-TW">中文</button><button type="button" data-language="en">EN</button><button type="button" data-language="ja">日本語</button>
+      </div>
     </nav>
   </header>
 
   <main class="inner-page">
     <section class="page-heading">
       <p class="eyebrow eyebrow-dark">A COLLECTION OF MOMENTS</p>
-      <h1>ウェディングギャラリー</h1>
+      <h1 data-i18n="galleryTitle">ウェディングギャラリー</h1>
       <p>Ling + Liang <span class="meta-dot">·</span> Industry Beans <span class="meta-dot">·</span> 03.10.2026</p>
     </section>
     <section class="gallery-section" aria-label="ウェディングフォト">
@@ -33,8 +36,8 @@
       <section class="photo-timeline" id="photo-timeline" aria-label="写真タイムライン">
         <div class="timeline-header">
           <div>
-            <p class="eyebrow eyebrow-dark">PHOTO TIMELINE</p>
-            <p class="timeline-description">ファイル名順に並び、撮影時刻（時:分）を表示</p>
+            <p class="eyebrow eyebrow-dark" data-i18n="photoTimelineTitle">PHOTO TIMELINE</p>
+            <p class="timeline-description" data-i18n="timelineDescription">ファイル名順に並び、撮影時刻（時:分）を表示</p>
           </div>
           <p class="timeline-current" id="timeline-current" aria-live="polite"></p>
         </div>
@@ -43,8 +46,32 @@
             <img id="timeline-preview" alt="" loading="lazy">
             <span id="timeline-preview-name"></span>
           </div>
+          <div class="timeline-clock" id="timeline-clock" role="img" aria-label="拍攝時間類比時鐘">
+            <svg class="roman-clock" viewBox="0 0 76 76" aria-hidden="true">
+              <circle class="roman-clock-ring" cx="38" cy="38" r="36"></circle>
+              <g class="roman-clock-numbers" font-family="Cormorant Garamond, Georgia, serif">
+                <text x="38" y="13" text-anchor="middle">XII</text>
+                <text x="52.5" y="17.5" text-anchor="middle">I</text>
+                <text x="63" y="27.5" text-anchor="middle">II</text>
+                <text x="67" y="41" text-anchor="middle">III</text>
+                <text x="63" y="54.5" text-anchor="middle">IV</text>
+                <text x="52.5" y="65" text-anchor="middle">V</text>
+                <text x="38" y="69" text-anchor="middle">VI</text>
+                <text x="23.5" y="65" text-anchor="middle">VII</text>
+                <text x="13" y="54.5" text-anchor="middle">VIII</text>
+                <text x="9" y="41" text-anchor="middle">IX</text>
+                <text x="13" y="27.5" text-anchor="middle">X</text>
+                <text x="23.5" y="17.5" text-anchor="middle">XI</text>
+              </g>
+              <g class="clock-hands">
+                <line id="clock-hour" class="clock-hour" x1="38" y1="38" x2="38" y2="20"></line>
+                <line id="clock-minute" class="clock-minute" x1="38" y1="38" x2="38" y2="12"></line>
+                <circle class="clock-center" cx="38" cy="38" r="2.5"></circle>
+              </g>
+            </svg>
+          </div>
           <div class="timeline-navigation">
-            <label for="timeline-slider">タイムラインを操作して写真を選択</label>
+            <label for="timeline-slider" data-i18n="timelineLabel">タイムラインを操作して写真を選択</label>
             <input id="timeline-slider" type="range" min="0" max="0" value="0" step="1" disabled>
             <div class="timeline-ends" aria-hidden="true">
               <span id="timeline-first-label">001</span>
@@ -61,25 +88,25 @@
   </main>
 
   <dialog class="lightbox" id="lightbox" aria-label="フォトビューア">
-    <button class="lightbox-close" type="button" aria-label="写真を閉じる">×</button>
-    <button class="lightbox-play-toggle" type="button" aria-label="スライドショーを開始" aria-pressed="false">
+    <button class="lightbox-close" type="button" aria-label="Close Photo" data-i18n-aria="closePhoto">×</button>
+    <button class="lightbox-play-toggle" type="button" aria-label="Slideshow" aria-pressed="false" data-i18n-aria="slideshowPlay">
       <span class="lightbox-play-icon" aria-hidden="true">▶</span>
-      <span class="lightbox-play-label">スライドショー</span>
+      <span class="lightbox-play-label" data-i18n="slideshowPlay">Slideshow</span>
     </button>
-    <button class="lightbox-arrow lightbox-prev" type="button" aria-label="前の写真">←</button>
+    <button class="lightbox-arrow lightbox-prev" type="button" aria-label="Previous Photo" data-i18n-aria="previousPhoto">←</button>
     <div class="lightbox-content">
       <img class="lightbox-image" alt="">
       <div class="photo-placeholder lightbox-placeholder" aria-hidden="true"><span></span><i></i></div>
       <p class="lightbox-caption"></p>
     </div>
-    <button class="lightbox-arrow lightbox-next" type="button" aria-label="次の写真">→</button>
+    <button class="lightbox-arrow lightbox-next" type="button" aria-label="Next Photo" data-i18n-aria="nextPhoto">→</button>
   </dialog>
 
   <footer class="site-footer">
     <a class="footer-mark" href="index.html">L <span>♥</span> L</a>
     <p>LING + LIANG <span>·</span> 03 OCTOBER 2026</p>
-    <a class="footer-credit" href="https://1drv.ms/f/c/e5fc9cabf46243fa/IgDmBnrF8OZuQpZCFfS_Vwo9AX7Ya56WmClg-rWWT4wZGrk?e=7yaclL" target="_blank" rel="noreferrer">アン・リンとア・リャンのオーストラリアでの結婚式の写真のフルバージョンをダウンロード</a>
-    <p class="copyright">愛と思い出を込めて</p>
+    <a class="footer-credit" href="contact.html" data-i18n="photoAlbums">相片相簿・Photo Albums・写真アルバム</a>
+    <p class="copyright" data-i18n="copyright">愛と思い出を込めて</p>
   </footer>
   <button class="back-to-top" type="button" aria-label="ページ上部へ戻る">↑</button>
 </body>

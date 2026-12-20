@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6f1">
-  <meta name="description" content="アン・リンとア・リャンのオーストラリアでの結婚式の写真のフルバージョンをダウンロード。">
+  <meta name="description" content="Ling + Liangのウェディング写真アルバム。中文、English、日本語対応。">
   <title>お問い合わせ | Ling + Liang</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+JP:wght@400;500&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/photos.js" defer></script>
   <script src="assets/js/script.js" defer></script>
@@ -17,24 +17,30 @@
   <header class="site-header">
     <a class="wordmark" href="index.html" aria-label="LingとLiangのウェディングホーム">L<span>+</span>L</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="メニューを開く"><span></span><span></span></button>
-    <nav class="primary-nav" id="primary-nav" aria-label="メインナビゲーション">
-      <a href="index.html">ホーム</a><a href="gallery.html">ギャラリー</a><a href="story.html">私たちのストーリー</a><a class="is-current" href="contact.html">お問い合わせ</a>
+    <nav class="primary-nav" id="primary-nav" aria-label="メインナビゲーション" data-i18n-aria="mainNavigation">
+      <a href="index.html" data-i18n="navHome">ホーム</a><a href="gallery.html" data-i18n="navGallery">ギャラリー</a><a href="story.html" data-i18n="navStory">私たちのストーリー</a><a class="is-current" href="contact.html" data-i18n="navContact">お問い合わせ</a>
+      <div class="language-switcher" aria-label="Language" data-i18n-aria="language">
+        <button type="button" data-language="auto" data-i18n="autoDetect">自動偵測</button><button type="button" data-language="zh-TW">中文</button><button type="button" data-language="en">EN</button><button type="button" data-language="ja">日本語</button>
+      </div>
     </nav>
   </header>
 
   <main class="inner-page contact-page">
     <section class="page-heading">
       <p class="eyebrow eyebrow-dark">LET'S KEEP IN TOUCH</p>
-      <h1>お問い合わせ</h1>
-      <p>思い出を大切にしていただきありがとうございます。</p>
+      <h1 data-i18n="contactTitle">お問い合わせ</h1>
+      <p data-i18n="contactSubtitle">思い出を大切にしていただきありがとうございます。</p>
     </section>
     <section class="contact-card">
       <div class="contact-symbol" aria-hidden="true">L <span>♥</span> L</div>
       <p class="eyebrow eyebrow-dark">LING + LIANG</p>
-      <h2>ウェディングフォトのフルバージョンをダウンロード</h2>
-      <p>アン・リンとア・リャンのオーストラリアでの結婚式の写真は、以下からダウンロードできます。</p>
-      <a class="button button-dark" href="https://1drv.ms/f/c/e5fc9cabf46243fa/IgDmBnrF8OZuQpZCFfS_Vwo9AX7Ya56WmClg-rWWT4wZGrk?e=7yaclL" target="_blank" rel="noreferrer">アン・リンとア・リャンのオーストラリアでの結婚式の写真のフルバージョンをダウンロード <span aria-hidden="true">↗</span></a>
-      <a class="text-link contact-gallery" href="gallery.html">ウェディングギャラリーへ戻る <span aria-hidden="true">↗</span></a>
+      <h2 data-i18n="photoAlbums">相片相簿・Photo Albums・写真アルバム</h2>
+      <p data-i18n="photoIntro">請選擇語言以開啟相片相簿。</p>
+      <div class="photo-links">
+        <a class="photo-link-button" data-photo-link="full" href="https://photos.app.goo.gl/pz5sEqAUqGbKR2YM8" target="_blank" rel="noreferrer"><span data-i18n="fullAlbum">Ling + Liang | Industry Beans - Your Story Images</span><span aria-hidden="true">↗</span></a>
+        <a class="photo-link-button" data-photo-link="web" href="https://photos.app.goo.gl/t1nZrVGr796gFe2r5" target="_blank" rel="noreferrer"><span data-i18n="webAlbum">Ling + Liang | Industry Beans - Your Story Images (Web Size)</span><span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="text-link contact-gallery" href="gallery.html"><span data-i18n="backToGallery">ウェディングギャラリーへ戻る</span> <span aria-hidden="true">↗</span></a>
     </section>
     <figure class="contact-photo photo-frame">
       <img data-photo-index="7" alt="" loading="lazy">
@@ -45,8 +51,8 @@
   <footer class="site-footer">
     <a class="footer-mark" href="index.html">L <span>♥</span> L</a>
     <p>LING + LIANG <span>·</span> 03 OCTOBER 2026</p>
-    <a class="footer-credit" href="https://1drv.ms/f/c/e5fc9cabf46243fa/IgDmBnrF8OZuQpZCFfS_Vwo9AX7Ya56WmClg-rWWT4wZGrk?e=7yaclL" target="_blank" rel="noreferrer">アン・リンとア・リャンのオーストラリアでの結婚式の写真のフルバージョンをダウンロード</a>
-    <p class="copyright">愛と思い出を込めて</p>
+    <a class="footer-credit" href="contact.html" data-i18n="photoAlbums">相片相簿・Photo Albums・写真アルバム</a>
+    <p class="copyright" data-i18n="copyright">愛と思い出を込めて</p>
   </footer>
   <button class="back-to-top" type="button" aria-label="ページ上部へ戻る">↑</button>
 </body>
